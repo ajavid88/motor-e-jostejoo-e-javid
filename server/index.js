@@ -1,15 +1,16 @@
 const express = require('express');
 const path = require('path');
-const { startServer } = require('@searxng-js/searxng');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 let searxngServer = null;
 
-// راه‌اندازی SearXNG به صورت داخلی
+// راه‌اندازی SearXNG به صورت داخلی با استفاده از dynamic import
 (async () => {
   try {
+    // استفاده از import() به جای require()
+    const { startServer } = await import('@searxng-js/searxng');
     searxngServer = await startServer();
     console.log('✅ SearXNG internal server is ready.');
   } catch (err) {
@@ -53,12 +54,10 @@ app.get('/api/search', async (req, res) => {
       safeSearch: 0,
     };
 
-    // فقط اگر زبان مشخص شده باشد ارسال می‌کنیم
     if (language && language !== 'all') {
       searchParams.language = language;
     }
 
-    // فقط اگر بازه‌ی زمانی مشخص شده باشد ارسال می‌کنیم
     if (timeRange && timeRange !== '') {
       searchParams.timeRange = timeRange;
     }
