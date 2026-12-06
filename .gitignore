@@ -1,0 +1,5 @@
+node_modules/
+.env
+.DS_Store
+*.log
+Motor_e-jostejoo_e-Javid.zip

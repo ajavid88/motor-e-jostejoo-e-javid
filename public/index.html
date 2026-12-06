@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موتور جستجوی جتوید</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="/" class="logo" id="logo">🔍 جستجوگر</a>
+
+      <div class="search-bar-wrapper" id="searchBarWrapper">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="جستجو کنید..."
+          autocomplete="off"
+        />
+        <button class="search-btn" id="searchBtn">جستجو</button>
+      </div>
+
+      <div class="lang-switcher">
+        <select id="uiLangSelect" class="lang-select">
+          <option value="fa">فارسی</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-category="general" id="tab-general">🌐 وب</button>
+    <button class="tab" data-category="images" id="tab-images">🖼️ تصویر</button>
+    <button class="tab" data-category="videos" id="tab-videos">🎬 ویدیو</button>
+    <button class="tab" data-category="news" id="tab-news">📰 اخبار</button>
+  </nav>
+
+  <!-- Filters -->
+  <section class="filters" id="filters">
+    <div class="filter-group">
+      <label for="filterLang" id="labelLang">زبان نتایج:</label>
+      <select id="filterLang">
+        <option value="all">همه زبان‌ها</option>
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filterTime" id="labelTime">بازه زمانی:</label>
+      <select id="filterTime">
+        <option value="">همه زمان‌ها</option>
+        <option value="day">۲۴ ساعت گذشته</option>
+        <option value="week">هفته گذشته</option>
+        <option value="month">ماه گذشته</option>
+        <option value="year">سال گذشته</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <main class="main">
+    <div id="status" class="status"></div>
+    <div id="results" class="results"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
