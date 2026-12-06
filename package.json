@@ -2,7 +2,7 @@
   "name": "motor-e-jostejoo-e-javid",
   "version": "1.0.0",
   "private": true,
-  "description": "موتور جستجوی جاودان — Google-like metasearch engine powered by SearXNG (no API key)",
+  "description": "موتور جستجوی جاوید — motor-e-jostejoo-e-javid engine powered by SearXNG (no API key)",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
